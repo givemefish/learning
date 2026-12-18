@@ -3,6 +3,7 @@ layout: default
 ---
 {% assign lessons = site.pages | where: "layout", "lesson" | sort: "part" | reverse %}
 {% assign recent = lessons | first %}
+{% assign next_group = recent.part | plus: 3 %}{% if next_group < 7 %}{% assign next_group = 7 %}{% endif %}
 <section class="hero">
 <div>{% include breadcrumb.html %}
 <h1>由術入道</h1>
@@ -36,14 +37,14 @@ layout: default
 <ol class="path">
 {% for unit in site.data.season %}
 {% assign item = lessons | where: "skill", unit.skill | first %}
-{% if forloop.index == 7 %}</ol><details class="more"><summary>後續篇目 <span>07 – {{ site.data.season.size }}</span><i></i></summary><ol class="path tail" start="7">{% endif %}
+{% if forloop.index == next_group %}</ol><details class="more"><summary>後續篇目 <span>{{ next_group | prepend: '0' | slice: -2,2 }} – {{ site.data.season.size }}</span><i></i></summary><ol class="path tail" start="{{ next_group }}">{% endif %}
 <li{% unless item %} class="planned"{% endunless %}>
 {% if item %}<a href="{{ item.url | relative_url }}">{% else %}<div>{% endif %}
 <span>{{ forloop.index | prepend: '0' | slice: -2,2 }}</span><code>{{ unit.skill }}</code>{% if item == recent %}<em>最新</em>{% elsif item == nil %}<small>{{ unit.date | slice: 5,5 | replace: '-', '/' }}</small>{% endif %}
 {% if item %}</a>{% else %}</div>{% endif %}
 </li>
 {% endfor %}
-</ol></details>
+</ol>{% if next_group <= site.data.season.size %}</details>{% endif %}
 </section>
 <section class="links"><h2>參考資料</h2><a href="https://www.aihero.dev/skills">AI Hero · Skills <svg><use href="#out"/></svg></a><a href="https://github.com/mattpocock/skills">mattpocock / skills <svg><use href="#out"/></svg></a>
 <p>本系列從 Matt Pocock 的 Skills 出發，整理軟體工程觀念與實作案例，屬獨立學習筆記。</p></section>

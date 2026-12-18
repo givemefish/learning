@@ -13,7 +13,7 @@
 <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('notes.theme')||'light'}catch(e){}</script>
-<script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/site.js' | relative_url }}?v=2" defer></script>
 {% if page.part %}<script src="{{ '/assets/examples.js' | relative_url }}" defer></script>{% endif %}
 </head>
 <body>
@@ -33,7 +33,7 @@
 <main id="main" class="wrap">{{ content }}</main>
 <footer><div class="wrap foot"><span>Learning <b>/</b> 工程學習筆記</span><a href="https://github.com/givemefish/learning">GitHub <svg><use href="#out"/></svg></a><a href="#main">回到頁首 ↑</a></div></footer>
 <dialog id="lookup" aria-label="搜尋文章與術語">
-<form method="dialog"><svg><use href="#search"/></svg><input type="search" placeholder="輸入文章、Skill 或中英文術語" aria-label="搜尋關鍵字" autocomplete="off"><button aria-label="關閉搜尋" class="icon">✕</button></form>
+<form method="dialog"><svg><use href="#search"/></svg><input type="search" placeholder="輸入文章、Skill 或中英文術語" aria-label="搜尋關鍵字" autocomplete="off"><button type="button" aria-label="關閉搜尋" class="icon">✕</button></form>
 <section class="hits" aria-label="搜尋結果">
 {% assign searchable = site.pages | where: "layout", "lesson" | sort: "part" | reverse %}
 {% for note in searchable %}

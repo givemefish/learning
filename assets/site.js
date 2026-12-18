@@ -27,8 +27,22 @@ function openFind(){
 }
 $('[data-search]').onclick=openFind;
 query.oninput=findNotes;
-dialog.addEventListener('submit',e=>{if(e.submitter?.matches('button:focus'))return; e.preventDefault();$('.hits a:not([hidden])')?.click()});
-dialog.querySelector('button').onclick=e=>{e.preventDefault();dialog.close()};
+dialog.addEventListener('submit',e=>{
+  e.preventDefault();
+  const first=$('.hits a:not([hidden])');
+  if(first)first.click();
+});
+dialog.querySelector('button').onclick=()=>dialog.close();
+dialog.addEventListener('keydown',e=>{
+  if(e.isComposing || !['ArrowDown','ArrowUp'].includes(e.key))return;
+  const results=$$('.hits a:not([hidden])');
+  if(!results.length)return;
+  e.preventDefault();
+  const position=results.indexOf(document.activeElement);
+  const target=position<0 ? (e.key==='ArrowDown'?0:results.length-1)
+    : position+(e.key==='ArrowDown'?1:-1);
+  (results[target]||query).focus();
+});
 dialog.onclick=e=>{if(e.target===dialog||e.target.closest('a'))dialog.close()};
 document.addEventListener('keydown',e=>{
   if((e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))&&!e.target.closest('input,textarea,select,[contenteditable]')){
