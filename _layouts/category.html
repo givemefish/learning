@@ -1,0 +1,12 @@
+---
+layout: default
+---
+{% assign lessons = site.pages | where: "layout", "lesson" | sort: "part" %}
+<section class="section-head">
+<nav class="crumb" aria-label="所在分類"><a href="{{ '/' | relative_url }}">Learning</a><i></i><a href="{{ '/ai/' | relative_url }}">AI</a>{% if page.title == "Skills" %}<i></i><span>Skills</span>{% endif %}</nav>
+<h1>{{ page.title }}</h1></section>
+{% if page.title == "AI" %}
+<a class="cat" href="{{ '/ai/skills/' | relative_url }}"><img src="{{ '/assets/hero.svg' | relative_url }}" alt=""><div><small>AI</small><h2>Skills</h2><p>Matt Pocock · 由術入道 · {{ lessons.size }} 篇工程筆記</p></div><span>→</span></a>
+{% else %}
+<a class="cat" href="{{ '/ai/skills/mattpocock/' | relative_url }}"><img src="{{ '/assets/hero.svg' | relative_url }}" alt=""><div><small>Matt Pocock</small><h2>由術入道</h2><p>AI Skills 背後的工程思想 · 已刊 {{ lessons.size }} / {{ site.data.season.size }} 篇</p></div><span>→</span></a>
+{% endif %}

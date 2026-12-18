@@ -1,0 +1,10 @@
+{% if page.terms %}
+<h2 id="terms">專業術語解析</h2>
+<div class="definitions">
+{% for term in page.terms %}
+<section id="term-{{ forloop.index }}"><h3>{{ term.zh | escape }} <span>{{ term.en | escape }}</span></h3>
+<p>{{ term.meaning | escape }}</p>
+<dl><dt>工程</dt><dd>{{ term.dev | escape }}</dd><dt>生活</dt><dd>{{ term.life | escape }}</dd></dl></section>
+{% endfor %}
+</div>
+{% endif %}

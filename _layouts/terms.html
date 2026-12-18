@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{% assign lessons = site.pages | where: "layout", "lesson" | sort: "part" %}
+<section class="section-head">
+{% include breadcrumb.html %}
+<h1>術語索引</h1>
+<label class="filter"><svg><use href="#search"/></svg><input type="search" placeholder="輸入中英文術語或 Skill" aria-label="篩選術語"></label></section>
+<div class="dictionary">
+{% for note in lessons %}
+<section><h2><a href="{{ note.url | relative_url }}">{{ note.part | prepend: '0' | slice: -2,2 }} · {{ note.skill }}</a></h2>
+{% for term in note.terms %}
+<a href="{{ note.url | relative_url }}#term-{{ forloop.index }}"><strong>{{ term.zh | escape }}<span>{{ term.en | escape }}</span></strong><span>{{ term.meaning | escape }}</span><b>↗</b></a>
+{% endfor %}
+</section>
+{% endfor %}
+<p class="empty" hidden>沒有符合的術語，請試試其他關鍵字。</p>
+</div>

@@ -1,0 +1,13 @@
+title: Learning
+description: 工程學習筆記，從 Matt Pocock 的 AI Skills 探索軟體設計與開發。
+url: "https://givemefish.github.io"
+baseurl: "/learning"
+lang: zh-Hant-TW
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+  auto_ids: true
+exclude: [README.md, CONTRIBUTING.md, tests, Gemfile, Gemfile.lock]

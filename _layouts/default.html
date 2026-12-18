@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }} · Learning</title>
+<meta name="description" content="{{ page.summary | default: site.description | escape }}">
+<link rel="canonical" href="{{ page.canonical | default: page.url | absolute_url }}">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.summary | default: site.description | escape }}">
+<meta property="og:type" content="{% if page.part %}article{% else %}website{% endif %}">
+<meta property="og:url" content="{{ page.canonical | default: page.url | absolute_url }}">
+<link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('notes.theme')||'light'}catch(e){}</script>
+<script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+{% if page.part %}<script src="{{ '/assets/examples.js' | relative_url }}" defer></script>{% endif %}
+</head>
+<body>
+{% include icons.html %}
+<a class="skip" href="#main">跳至內容</a>
+<header class="top"><div class="wrap top-in">
+<a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/mark.svg' | relative_url }}" width="36" height="36" alt="">Learning</a>
+<nav class="nav" aria-label="主選單">
+<a {% if page.layout != "terms" %}aria-current="page"{% endif %} href="{{ '/ai/skills/mattpocock/' | relative_url }}">系列文章</a>
+<a {% if page.layout == "terms" %}aria-current="page"{% endif %} href="{{ '/glossary/' | relative_url }}">術語索引</a>
+</nav>
+<div class="tools">
+<button class="find" data-search aria-label="搜尋文章與術語" title="搜尋文章與術語"><svg><use href="#search"/></svg><span>搜尋文章或術語</span><kbd>/</kbd></button>
+<button class="icon theme" title="切換深淺色" aria-label="切換深淺色"><svg class="moon"><use href="#moon"/></svg><svg class="sun"><use href="#sun"/></svg></button>
+<a class="icon git" aria-label="GitHub 儲存庫" title="GitHub 儲存庫" href="https://github.com/givemefish/learning"><svg><use href="#github"/></svg></a>
+</div></div></header>
+<main id="main" class="wrap">{{ content }}</main>
+<footer><div class="wrap foot"><span>Learning <b>/</b> 工程學習筆記</span><a href="https://github.com/givemefish/learning">GitHub <svg><use href="#out"/></svg></a><a href="#main">回到頁首 ↑</a></div></footer>
+<dialog id="lookup" aria-label="搜尋文章與術語">
+<form method="dialog"><svg><use href="#search"/></svg><input type="search" placeholder="輸入文章、Skill 或中英文術語" aria-label="搜尋關鍵字" autocomplete="off"><button aria-label="關閉搜尋" class="icon">✕</button></form>
+<section class="hits" aria-label="搜尋結果">
+{% assign searchable = site.pages | where: "layout", "lesson" | sort: "part" | reverse %}
+{% for note in searchable %}
+<a href="{{ note.url | relative_url }}" data-text="{{ note.content | strip_html | strip_newlines | escape }} {{ note.summary | escape }}"><b>{{ note.title | escape }}</b><span>{{ note.skill }} · {{ note.published_on }}</span></a>
+{% for t in note.terms %}<a class="term-result" href="{{ note.url | relative_url }}#term-{{ forloop.index }}"><b>{{ t.zh | escape }}</b><span>{{ t.en | escape }} · {{ note.skill }}</span></a>{% endfor %}
+{% endfor %}
+<p class="zero" hidden>查無結果，請試試其他關鍵字。</p>
+</section></dialog>
+</body></html>

@@ -1,0 +1,29 @@
+---
+layout: default
+---
+{% assign ordered = site.pages | where: "layout", "lesson" | sort: "part" %}
+{% assign beforeno = page.part | minus: 1 %}{% assign afterno = page.part | plus: 1 %}
+{% assign before = ordered | where: "part", beforeno | first %}{% assign after = ordered | where: "part", afterno | first %}
+<div class="read-progress" aria-hidden="true"></div>
+<div class="reading">
+<article>
+<header class="intro">
+{% include breadcrumb.html %}
+<div class="byline"><b>{{ page.part | prepend: '0' | slice: -2,2 }}</b><code>{{ page.skill }}</code><span>·</span><time>{{ page.published_on | replace: '-', '.' }}</time>{% include bookmark.html slug=page.skill %}</div>
+<h1>{{ page.title | escape }}</h1>
+<p>{{ page.summary | escape }}</p>
+</header>
+<details class="mobile-toc"><summary>本篇目錄</summary><nav aria-label="本篇章節"></nav></details>
+<div class="prose">
+{{ content }}
+{% unless page.has_terms_in_body %}{% include terms.html %}{% endunless %}
+<h2 id="original">Skill 原始資料</h2>
+<ul><li><a href="https://www.aihero.dev/skills-{{ page.skill }}">AI Hero · /{{ page.skill }}</a></li>
+{% if page.source %}<li><a href="{{ page.source | escape }}">Matt Pocock · {{ page.skill }} / SKILL.md</a></li>{% endif %}</ul>
+</div>
+<nav class="pager" aria-label="上一篇與下一篇">
+{% if before %}<a href="{{ before.url | relative_url }}"><small>← 上一篇</small>{{ before.title | escape }}</a>{% else %}<a href="{{ '/ai/skills/mattpocock/' | relative_url }}"><small>← 返回</small>系列文章</a>{% endif %}
+{% if after %}<a href="{{ after.url | relative_url }}"><small>下一篇 →</small>{{ after.title | escape }}</a>{% else %}<a href="{{ '/ai/skills/mattpocock/' | relative_url }}"><small>返回目錄 →</small>系列文章</a>{% endif %}
+</nav></article>
+<aside class="toc"><h2>本篇目錄</h2><nav aria-label="本篇章節"></nav><a href="{{ '/ai/skills/mattpocock/' | relative_url }}">← 返回系列文章</a></aside>
+</div>

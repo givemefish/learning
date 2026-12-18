@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 134" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><pattern id="grid" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 0l24 12M0 12 24 0" stroke="#c49962" stroke-width=".52" opacity=".37"/></pattern><radialGradient id="fade"><stop offset="30%" stop-color="white"/><stop offset="100%" stop-color="white" stop-opacity="0"/></radialGradient><mask id="soft"><ellipse cx="50%" cy="50%" rx="54%" ry="51%" fill="url(#fade)"/></mask></defs>
+<rect width="100%" height="100%" fill="#f9eedc"/><rect width="100%" height="100%" fill="url(#grid)" mask="url(#soft)"/>
+<g transform="skewY(-10) translate(0 16)" stroke="#9c632e" stroke-width="1.35"><path fill="#eed0a5" d="M49 36h63v71H49Z"/><path fill="#f6dfbd" d="M58 28h63v71H58Z"/><path fill="#fffaf0" d="M68 20h46l16 16v54H68Z"/><path fill="#f5d1a0" d="M114 20v16h16Z"/><path d="M79 41h20M79 51h34M79 60h40M79 69h21"/><circle cx="121" cy="84" r="14" fill="#f8b66c"/><path stroke="#704424" stroke-width="2.2" d="m114 84 5 5 8-10"/></g><path stroke="#b18757" d="m21 64 19 9m99-26 16-8M34 97h9m-4-4v9" stroke-dasharray="3 3"/>
+</svg>

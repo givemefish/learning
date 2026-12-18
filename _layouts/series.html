@@ -1,0 +1,51 @@
+---
+layout: default
+---
+{% assign lessons = site.pages | where: "layout", "lesson" | sort: "part" | reverse %}
+{% assign recent = lessons | first %}
+<section class="hero">
+<div>{% include breadcrumb.html %}
+<h1>由術入道</h1>
+<p>AI Skills 背後的工程思想</p>
+<div class="meta"><span class="edition">第一季</span><span>已刊 <strong>{{ lessons.size }}</strong> / {{ site.data.season.size }} 篇</span><span class="vbar"></span><span>{{ recent.published_on | replace: '-', '.' }} 更新</span></div>
+</div>
+<img src="{{ '/assets/hero.svg' | relative_url }}" alt="" width="440" height="244">
+</section>
+<div class="columns">
+<section id="articles" aria-label="系列文章">
+<div class="list-head"><h2>系列文章</h2>
+<button id="saved" aria-pressed="false"><svg><use href="#bookmark"/></svg>已收藏</button>
+<label class="sort"><svg><use href="#sort"/></svg><select aria-label="文章排序" id="order"><option value="new">最新優先</option><option value="old">從頭閱讀</option></select><i></i></label></div>
+<div class="entries">
+{% for note in lessons %}
+{% assign thumb = note.part | minus: 1 | modulo: 4 | plus: 1 %}
+<article class="entry" data-part="{{ note.part }}" data-slug="{{ note.skill }}">
+<a href="{{ note.url | relative_url }}">
+<img class="thumb" src="{{ '/assets/cover-' | append: thumb | append: '.svg' | relative_url }}" width="160" height="122" alt="">
+<div><div class="byline"><b>{{ note.part | prepend: '0' | slice: -2,2 }}</b><code>{{ note.skill }}</code><span>·</span><time datetime="{{ note.published_on }}">{{ note.published_on | replace: '-', '.' }}</time></div>
+<h3>{{ note.title | escape }}</h3><p>{{ note.summary | escape }}</p></div></a>
+{% include bookmark.html slug=note.skill %}
+</article>
+{% endfor %}
+</div>
+<p class="empty" hidden>還沒有收藏。點選文章旁的書籤，就能在這個瀏覽器保留閱讀清單。</p>
+</section>
+<aside class="series-side">
+<section class="panel"><h2><svg><use href="#route"/></svg>學習路徑</h2>
+<div class="progress"><div style="width:{{ lessons.size | times: 100.0 | divided_by: site.data.season.size }}%"></div></div>
+<ol class="path">
+{% for unit in site.data.season %}
+{% assign item = lessons | where: "skill", unit.skill | first %}
+{% if forloop.index == 7 %}</ol><details class="more"><summary>後續篇目 <span>07 – {{ site.data.season.size }}</span><i></i></summary><ol class="path tail" start="7">{% endif %}
+<li{% unless item %} class="planned"{% endunless %}>
+{% if item %}<a href="{{ item.url | relative_url }}">{% else %}<div>{% endif %}
+<span>{{ forloop.index | prepend: '0' | slice: -2,2 }}</span><code>{{ unit.skill }}</code>{% if item == recent %}<em>最新</em>{% elsif item == nil %}<small>{{ unit.date | slice: 5,5 | replace: '-', '/' }}</small>{% endif %}
+{% if item %}</a>{% else %}</div>{% endif %}
+</li>
+{% endfor %}
+</ol></details>
+</section>
+<section class="links"><h2>參考資料</h2><a href="https://www.aihero.dev/skills">AI Hero · Skills <svg><use href="#out"/></svg></a><a href="https://github.com/mattpocock/skills">mattpocock / skills <svg><use href="#out"/></svg></a>
+<p>本系列從 Matt Pocock 的 Skills 出發，整理軟體工程觀念與實作案例，屬獨立學習筆記。</p></section>
+</aside>
+</div>

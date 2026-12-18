@@ -1,0 +1,11 @@
+<section class="demo" data-demo="cash">
+<div class="d-row"><h3>可用資金試算</h3><button class="reset" type="button">重設</button></div>
+<p>單位為港幣（HKD）。調整未交割收入，觀察可用資金是否改變。</p>
+<label><span class="pair">已交割現金<b>100,000</b></span><input type="range" aria-label="已交割現金" name="cash" min="20000" max="200000" step="10000" value="100000"></label>
+<label><span class="pair">既有保留資金<b>60,000</b></span><input type="range" aria-label="既有保留資金" name="reserved" min="0" max="100000" step="5000" value="60000"></label>
+<label><span class="pair">未交割賣出收入<b>20,000</b></span><input type="range" aria-label="未交割賣出收入" name="proceeds" min="0" max="100000" step="5000" value="20000"></label>
+<label><span class="pair">新買進委託金額<b>50,000</b></span><input type="range" aria-label="新買進委託金額" name="order" min="5000" max="150000" step="5000" value="50000"></label>
+<label><span class="pair">預估交易費用<b>200</b></span><input type="range" aria-label="預估交易費用" name="fee" min="0" max="1000" step="50" value="200"></label>
+<div class="cashbar" aria-hidden="true"><div></div></div><div class="cash-label"></div>
+<output aria-live="polite"></output>
+</section>
